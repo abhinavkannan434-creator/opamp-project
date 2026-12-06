@@ -1,0 +1,24 @@
+* SKY130 2-stage opamp — unity-feedback DC operating point + transient
+* Model files are downloaded separately by setup_wsl.sh
+.lib "models/libs.tech/ngspice/sky130.lib.spice" tt
+.include "opamp_core.sp"
+.param VDDVAL=1.8 VCM=0.9 IREF=10u CCOMP=1.8p CLOAD=20p
+VDD vdd 0 {VDDVAL}
+* Sinusoidal/small step stimulus about DC 0.9 V, avoids large-signal rail overdrive
+VIN inp 0 PWL(0 0.9 5u 0.9 5.01u 0.91 40u 0.91)
+* Current flows from vdd -> ibias -> M4 -> ground
+IBIAS vdd ibias DC {IREF}
+* unity follower: negative input senses output
+XAMP inp out out vdd 0 ibias gm18_opamp params: CCOMP={CCOMP}
+CLOAD out 0 {CLOAD}
+.control
+set noaskquit
+set filetype=ascii
+op
+print v(inp) v(out) v(ibias) v(xamp.ntail) v(xamp.nmirror) v(xamp.nfirst) i(vdd)
+* Note: i(vdd) is source sign convention (negative when source delivers power)
+tran 5n 40u
+wrdata transient.csv v(inp) v(out)
+quit
+.endc
+.end

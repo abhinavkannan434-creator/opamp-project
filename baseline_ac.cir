@@ -1,0 +1,29 @@
+* SKY130 2-stage opamp — AC open-loop voltage gain with DC feedback restoration
+* AC isolation method: large R from output to inn biases DC as follower;
+* large C holds inn at VCM for AC. Check v(out) .op and v(inn) .op.
+.lib "models/libs.tech/ngspice/sky130.lib.spice" tt
+.include "opamp_core.sp"
+.param VDDVAL=1.8 VCM=0.9 IREF=10u CCOMP=1.8p CLOAD=20p
+VDD vdd 0 {VDDVAL}
+VIN inp 0 DC {VCM} AC 1
+VCOMMON vcm 0 {VCM}
+IBIAS vdd ibias DC {IREF}
+XAMP inp inn out vdd 0 ibias gm18_opamp params: CCOMP={CCOMP}
+RDC out inn 1G
+CAC inn vcm 10u
+CLOAD out 0 {CLOAD}
+.control
+set noaskquit
+set filetype=ascii
+op
+print v(inp) v(inn) v(out) v(ibias) v(xamp.ntail) v(xamp.nmirror) v(xamp.nfirst) i(vdd)
+ac dec 100 10 1e9
+* v(out) relative to 1-V AC driving the positive input; invert sign if needed
+let transfer = v(out)/v(inp)
+let magnitude_db = db(transfer)
+let phase_deg = 57.29577951308232 * cph(transfer)
+wrdata ac_mag_db.csv magnitude_db
+wrdata ac_phase_deg.csv phase_deg
+quit
+.endc
+.end

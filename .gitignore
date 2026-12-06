@@ -1,0 +1,7 @@
+models/
+results/
+__pycache__/
+*.pyc
+transient.csv
+ac_mag_db.csv
+ac_phase_deg.csv
