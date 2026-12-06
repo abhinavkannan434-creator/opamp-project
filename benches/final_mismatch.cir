@@ -1,0 +1,22 @@
+* SKY130 2-stage opamp — unity-feedback DC mismatch operating point
+.option seed=1058
+* Model files are downloaded separately by setup_wsl.sh
+.lib "models/libs.tech/ngspice/sky130.lib.spice" tt_mm
+.include "opamp_rc.sp"
+.param VDDVAL=1.8 VCM=0.9 IREF=10u CCOMP=12p CLOAD=20p
+VDD vdd 0 {VDDVAL}
+VIN inp 0 DC 0.9
+* Current flows from vdd -> ibias -> M4 -> ground
+IBIAS vdd ibias DC {IREF}
+* unity follower: negative input senses output
+XAMP inp out out vdd 0 ibias gm18_rc params: CCOMP={CCOMP} RZERO=45000
+CLOAD out 0 {CLOAD}
+.temp 27
+
+.control
+set noaskquit
+op
+print v(inp) v(out) v(xamp.nmirror)
+quit
+.endc
+.end

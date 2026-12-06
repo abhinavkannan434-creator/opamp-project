@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="title description">
+<title id="title">Two-stage op-amp signal path</title>
+<desc id="description">Differential input stage and current mirror feed a second gain stage. A series resistor and capacitor connect the first-stage node to the output for compensation.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6fbaff"/></marker></defs>
+<rect width="1000" height="270" rx="18" fill="#101e33"/>
+<g fill="none" stroke="#6fbaff" stroke-width="2.5" marker-end="url(#arrow)"><path d="M97 133H141"/><path d="M378 133H480"/><path d="M716 133H822"/></g>
+<g fill="#1a3551" stroke="#385a7b"><rect x="144" y="92" width="232" height="84" rx="10"/><rect x="483" y="92" width="232" height="84" rx="10"/><rect x="825" y="92" width="126" height="84" rx="10"/></g>
+<path d="M425 132V51H759V132" fill="none" stroke="#f8ad64" stroke-width="2.5"/>
+<g fill="#f3f7ff" font-family="sans-serif" font-size="17" text-anchor="middle">
+<text x="54" y="137">V+ / V−</text><text x="260" y="124" font-weight="bold">Differential stage</text><text x="260" y="153">M3/M7 + M1/M8 mirror</text><text x="599" y="124" font-weight="bold">Second gain stage</text><text x="599" y="153">M2 + M6 current sink</text><text x="887" y="124" font-weight="bold">Output</text><text x="887" y="153">20 pF load</text>
+<text x="593" y="35" fill="#f8ad64">Miller compensation: 45 kΩ in series with 12 pF</text>
+<text x="425" y="162" fill="#a9c8e5" font-size="14">nfirst</text>
+<text x="500" y="227" fill="#a9c8e5">Conceptual signal path • transistor connections in opamp_rc.sp</text>
+</g></svg>

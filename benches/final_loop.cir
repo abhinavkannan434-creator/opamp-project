@@ -1,0 +1,25 @@
+* Nominal voltage-injection cross-check; not a full bidirectional return-ratio measurement.
+.lib "models/libs.tech/ngspice/sky130.lib.spice" tt
+.include "opamp_rc.sp"
+.param VDDVAL=1.8 VCM=0.9 IREF=10u CCOMP=12p CLOAD=20p
+VDD vdd 0 {VDDVAL}
+VIN inp 0 DC {VCM} AC 0
+IBIAS vdd ibias DC {IREF}
+XAMP inp inn out vdd 0 ibias gm18_rc params: CCOMP={CCOMP} RZERO=45000
+CLOAD out 0 {CLOAD}
+VTEST out inn DC 0 AC 1
+.temp 27
+.control
+set noaskquit
+set filetype=ascii
+op
+print v(inp) v(inn) v(out)
+ac dec 100 10 1e9
+let loopgain = -v(out)/v(inn)
+let loopgain_db = db(loopgain)
+let loopgain_phase = 57.29577951308232*cph(loopgain)
+wrdata loopgain_db.csv loopgain_db
+wrdata loopgain_phase.csv loopgain_phase
+quit
+.endc
+.end

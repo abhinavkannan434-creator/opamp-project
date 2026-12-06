@@ -1,0 +1,2 @@
+corner,input_v,supply_v,temperature_c,bias_ua,load_pf,ccomp_pf,rzero_kohm,first_seed,last_seed,completed,warnings,mean_tracking_error_mv,sample_stddev_mv,min_tracking_error_mv,max_tracking_error_mv,within_10_mv,within_20_mv,worst_seed,replay_worst_vout_v
+tt_mm,0.900,1.80,27,10,20,12,45,1001,1100,100,0,1.9917,5.0666,-11.7334,14.8742,92,100,1058,0.9148742

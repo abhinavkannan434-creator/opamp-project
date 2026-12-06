@@ -1,0 +1,3 @@
+bench,gain_at_10_hz_db,unity_gain_hz,crossover_phase_deg,phase_margin_est_deg,pre_step_output_v,final_output_v,tracking_error_mv,overshoot_pct,settling_from_start_us,settling_from_end_us,status
+ac/transient,75.7122878,4932773.985850963,-82.35017797807416,97.64982202192584,0.901413212,0.911431226,1.4312260000000077,0.0,1.6674999999999998,1.6574999999999998,ok
+voltage-injection,75.6955813,4921836.922400269,-82.2805014705522,97.7194985294478,,,,,,,ok

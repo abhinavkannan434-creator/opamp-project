@@ -1,0 +1,3 @@
+corner,vdd_v,temp_c,load_pf,gain_db,estimated_phase_margin_deg,overshoot_pct,settling_from_edge_end_us
+tt,1.62,-40,20,72.62315,95.43876,0.0,1.6125
+tt,1.62,-40,100,72.62276,88.73898,0.0,0.6775
